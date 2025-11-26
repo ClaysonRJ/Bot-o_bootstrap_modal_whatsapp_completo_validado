@@ -1,0 +1,616 @@
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+
+        <!-- Font Awesome (ícone WhatsApp) -->
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" />
+        <style>
+           .modal {
+    z-index: 10001 !important;
+    font-family: roboto, sans-serif;
+}
+
+/* Avatar maior */
+.chat-avatar {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem;
+    border: 3px solid #e9ecef;
+}
+
+/* Corpo do modal */
+.modal-body {
+    background-image: url("https://i.pinimg.com/736x/b1/fe/e2/b1fee2bca899ad87e5683fd54c113678.jpg");
+    background-size: cover;
+    background-repeat: repeat;
+    background-position: center;
+    padding: 2rem !important;
+}
+
+/* Labels */
+.modal-body label {
+    font-size: 1.4rem !important;
+}
+
+/* Inputs */
+.whatsapp-input {
+    background: white;
+    border: 0.2rem solid #ccc;
+    border-radius: 1.2rem;
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.4rem !important;
+}
+.whatsapp-input,
+.whatsapp-input:hover,
+.whatsapp-input:focus,
+.whatsapp-input:active,
+.whatsapp-input:visited,
+.whatsapp-input:focus-visible,
+.whatsapp-input:focus-within,
+.whatsapp-input:disabled,
+.whatsapp-input:read-only,
+.whatsapp-input:-webkit-autofill,
+.whatsapp-input:-webkit-autofill:hover,
+.whatsapp-input:-webkit-autofill:focus,
+.whatsapp-input:-webkit-autofill:active {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-color: #ccc !important;
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #000 !important;
+}
+
+/* Erro */
+.form-error {
+    color: #d9534f;
+    font-size: 1.1rem !important;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+/* Botões — agora sempre 100% */
+.btn-whatsapp,
+.btn-back {
+    width: 100% !important;
+    padding: 1.2rem !important;
+    font-size: 1.4rem !important;
+    border-radius: 0.8rem !important;
+    font-weight: 600;
+}
+
+/* Botão verde */
+.btn-whatsapp {
+    background-color: #25d366 !important;
+    color: white !important;
+    border: none;
+}
+
+/* Botão cinza */
+.btn-back {
+    background-color: #efefef !important;
+    color: #333 !important;
+    border: none;
+}
+
+/* Botão desabilitado */
+.btn-whatsapp:disabled {
+    background-color: #9be7bc !important;
+}
+
+/* Header */
+.modal-header {
+    background-color: #075e54;
+    color: white !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+}
+
+/* Título maior */
+.modal-title {
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+}
+
+/* Botão de fechar maior */
+.btn-close {
+    font-size: 1.8rem !important;
+}
+
+/* Footer espaçado */
+.modal-footer {
+    padding: 1.5rem !important;
+    gap: 1rem !important;
+    flex-direction: column;
+}
+
+/* =======================================
+   MOBILE – ainda maior
+======================================= */
+@media (max-width: 575.98px) {
+    .modal-dialog-centered {
+        align-items: flex-start !important;
+        margin-top: 10vh !important;
+    }
+    .modal-title {
+        font-size: 2rem !important;
+    }
+
+    .modal-body label {
+        font-size: 1.6rem !important;
+    }
+
+    .whatsapp-input {
+        font-size: 1.6rem !important;
+        padding: 1.4rem !important;
+    }
+
+    .form-error {
+        font-size: 1.2rem !important;
+    }
+
+    .chat-avatar {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .btn-whatsapp,
+    .btn-back {
+        font-size: 1.6rem !important;
+        padding: 1.4rem !important;
+    }
+}
+
+/* =======================================
+   TABLET – upscale leve
+======================================= */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .modal-title {
+        font-size: 2.1rem !important;
+    }
+
+    .modal-body label {
+        font-size: 1.7rem !important;
+    }
+
+    .whatsapp-input {
+        font-size: 1.7rem !important;
+        padding: 1.4rem !important;
+    }
+
+    .btn-whatsapp,
+    .btn-back {
+        font-size: 1.7rem !important;
+        padding: 1.4rem !important;
+    }
+}
+
+/* =======================================
+   DESKTOP – grande e confortável
+======================================= */
+@media (min-width: 992px) {
+    .modal-title {
+        font-size: 2rem !important;
+    }
+
+    .modal-body label {
+        font-size: 1.4rem !important;
+    }
+
+    .whatsapp-input {
+        font-size: 1.4rem !important;
+        padding: 1.2rem !important;
+    }
+
+    .btn-whatsapp,
+    .btn-back {
+        font-size: 1.4rem !important;
+        padding: 1.2rem !important;
+    }
+}
+
+        </style>
+        <!-- Bootstrap CSS -->
+
+        <!-- WhatsApp Floating Button -->
+        <a
+            id="btnWhatsApp"
+            style="
+                position: fixed;
+                width: 72px;
+                height: 72px;
+                bottom: 6vw;
+                right: 6vw;
+                background-color: #25d366;
+                color: #fff;
+                border-radius: 50px;
+                text-align: center;
+                font-size: 30px;
+                box-shadow: 1px 1px 4px #888;
+                z-index: 10000;
+                cursor: pointer;
+            ">
+            <i class="fa fa-whatsapp fa-2x" style="margin-top: 6px"></i>
+        </a>
+
+        <!-- ===========================
+        MODAL 1 – NOME
+=========================== -->
+        <div class="modal fade" id="modalNome" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSGD4JZeprUc8Bsf1jKHrASbemKLOpIsrk8g&s"
+                            alt="Logo"
+                            class="chat-avatar" />
+                        <h1 class="modal-title">Santa Ficha</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+<p class="fs-3 fw-normal">Para ser redirecionado ao WhatsApp responda:</p>
+                        <label class="form-label fw-bold">Qual é o seu nome?</label>
+                        <input
+                            id="nomeInput"
+                            maxlength="80"
+                            class="whatsapp-input"
+                            placeholder="Digite seu nome" required />
+                        <div id="nomeErro" class="form-error">
+                            Insira apenas letras, no mínimo 3 e sem números.
+                        </div>
+                    </div>
+
+                    <div class="modal-footer d-flex justify-content-between">
+                        <button
+                            id="btnNext"
+                            class="btn btn-whatsapp"
+                            disabled
+                            data-bs-target="#modalTelefone"
+                            data-bs-toggle="modal">
+                            Prosseguir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===========================
+        MODAL 2 – TELEFONE
+=========================== -->
+        <div class="modal fade" id="modalTelefone" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSGD4JZeprUc8Bsf1jKHrASbemKLOpIsrk8g&s"
+                            alt="Logo"
+                            class="chat-avatar" />
+                        <h1 class="modal-title">Santa Ficha</h1>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <label class="form-label fw-bold">Número de WhatsApp (DDD + 9 dígitos):</label>
+                        <input id="telefoneInput" class="whatsapp-input" placeholder="DDD + número" maxlength="16" required />
+                        <div id="telefoneErro" class="form-error">Informe um número válido no formato 55(00)00000-0000</div>
+                    </div>
+
+                    <div class="modal-footer d-flex justify-content-between">
+                        <button id="btnBack" class="btn btn-back" data-bs-target="#modalNome" data-bs-toggle="modal">
+                            Voltar
+                        </button>
+
+                        <button id="btnEnviar" class="btn btn-whatsapp" enable>Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campos ocultos UTM -->
+        <div style="display: none">
+            <input type="hidden" id="utm_source" />
+            <input type="hidden" id="utm_medium" />
+            <input type="hidden" id="utm_type_campaign" />
+            <input type="hidden" id="utm_campaign" />
+            <input type="hidden" id="utm_campaign_id" />
+            <input type="hidden" id="utm_content" />
+            <input type="hidden" id="utm_content_id" />
+            <input type="hidden" id="utm_anuncio_id" />
+            <input type="hidden" id="utm_anuncio" />
+            <input type="hidden" id="utm_term" />
+            <input type="hidden" id="utm_sitelink" />
+            <input type="hidden" id="utm_localizacao_fisica" />
+            <input type="hidden" id="utm_localizacao_interesse" />
+            <input type="hidden" id="utm_tipo_correspondencia" />
+            <input type="hidden" id="utm_dispositivo" />
+            <input type="hidden" id="utm_rede" />
+            <input type="hidden" id="utm_placement" />
+        </div>
+
+        <script>
+            // ======================
+            // Abrir Modal 1 pelo botão flutuante
+            // ======================
+            document.getElementById("btnWhatsApp").addEventListener("click", function () {
+                var modal = new bootstrap.Modal(document.getElementById("modalNome"));
+                modal.show();
+            });
+
+            // ======================
+            // Validação Nome
+            // ======================
+            var nomeInput = document.getElementById("nomeInput");
+            var nomeErro = document.getElementById("nomeErro");
+            var btnNext = document.getElementById("btnNext");
+            var page_url = window.location.href;
+            var form_id = "WPP_FORM";
+var prevLength = 0;
+
+nomeInput.addEventListener("input", function () {
+    var valorBruto = nomeInput.value;          
+var valor2 = "";
+for (var i = 0; i < valorBruto.length; i++) {
+    if (valorBruto[i] !== " ") {
+        valor2 += valorBruto[i];
+    }
+}
+    // Aceita: qualquer letra (com acento, ç etc.) + qualquer espaço
+    var regex = /^[A-Za-zÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇáàâãäéèêëíìîïóòôõöúùûüçs]+$/;
+console.log(valor2);
+console.log(valor2.length);
+console.log(regex.test(valor2));
+    if (regex.test(valor2) && valor2.length > 2) {
+        nomeErro.style.display = "none";
+        btnNext.disabled = false;
+    } else {
+        nomeErro.style.display = "block";
+        btnNext.disabled = true;
+    }
+});
+            // ======================
+            // Validação Telefone + Máscara
+            // ======================
+            var telefoneInput = document.getElementById("telefoneInput");
+            var telefoneErro = document.getElementById("telefoneErro");
+            var btnEnviar = document.getElementById("btnEnviar");
+            
+
+
+    telefoneInput.addEventListener("input", () => {
+               let v = telefoneInput.value.trim();
+               let digits = v.replace(/[^0-9]/g, "");
+               let d = digits;
+if(prevLength <=  telefoneInput.value.length){
+
+        if (digits.length === 1) {
+            telefoneInput.value = "(" + v;
+prevLength=  telefoneInput.value.length;
+ btnEnviar.disabled =true;
+        } else if (digits.length === 2) {
+             telefoneInput.value = `55(${d})`;
+prevLength= telefoneInput.value.length;
+ btnEnviar.disabled =true;
+
+        } else if (digits.length === 8) {
+            telefoneInput.value = `55(${d.substring(2,4)})${d.substring(4,8)}-`;
+prevLength= telefoneInput.value.length;
+ btnEnviar.disabled =true;
+
+
+        } else if (digits.length === 13) {
+            telefoneInput.value = `55(${d.substring(2,4)})${d.substring(4,9)}-${d.substring(9,13)}`;
+prevLength= telefoneInput.value.length;
+                telefoneErro.style.display = "none";
+                btnEnviar.disabled = false;
+
+
+        }else{
+prevLength= telefoneInput.value.length;
+ btnEnviar.disabled =true;
+}
+}else{
+prevLength= telefoneInput.value.length;
+}
+    });
+
+            telefoneInput.addEventListener("blur", function () {
+                let valor = telefoneInput.value.trim();
+                let numeros = valor.replace(/[^0-9]/g, "");
+               
+                if (numeros.startsWith("55") && numeros.length == 13) {
+                telefoneErro.style.display = "none";
+                btnEnviar.disabled = false;
+
+                    return;
+                }
+ /* if (valor.length === 13) {
+        let novoValor = valor.slice(0, 3) + "9" + valor.slice(3);
+        let finalNumeros = novoValor.replace(/D/g, ""); 
+        finalNumeros = "55" + finalNumeros;
+        return;
+    }
+
+    // Caso 2: (00)00000-0000 → 14 caracteres → só adicionar 55
+    if (valor.length === 14) {
+        let finalNumeros = valor.replace(/D/g, "");
+        finalNumeros = "55" + finalNumeros;
+        return;
+    } */
+                if (numeros.length != 13 ) {
+                    telefoneErro.style.display = "block";
+                    telefoneInput.value = "";
+                    btnEnviar.disabled = true;
+                    return;
+                }
+
+/*
+                const ddd = numeros.slice(0, 2);
+                const parte1 = numeros.slice(2, 7);
+                const parte2 = numeros.slice(7, 11);
+                const formatado = `55(${ddd})${parte1}-${parte2}`;
+                telefoneInput.value = formatado;
+*/
+
+                telefoneErro.style.display = "none";
+                btnEnviar.disabled = false;
+            });
+            // ======================
+            // Ouvir o botão "Enter"
+            // ======================
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+
+        const modalNomeAtivo = document.getElementById("modalNome").classList.contains("show");
+        if (modalNomeAtivo && !btnNext.disabled) {
+            btnNext.click();
+            return;
+        }
+
+        const modalTelAtivo = document.getElementById("modalTelefone").classList.contains("show");
+        if (modalTelAtivo && !btnEnviar.disabled) {
+            btnEnviar.click();
+            return;
+        }
+    }
+});
+            // ======================
+            // Preencher UTMs automaticamente
+            // ======================
+            function preencherUTMs() {
+                const params = new URLSearchParams(window.location.search);
+                const utmKeys = [
+                    "utm_source",
+                    "utm_medium",
+                    "utm_type_campaign",
+                    "utm_campaign",
+                    "utm_campaign_id",
+                    "utm_content",
+                    "utm_content_id",
+                    "utm_anuncio_id",
+                    "utm_anuncio",
+                    "utm_term",
+                    "utm_sitelink",
+                    "utm_localizacao_fisica",
+                    "utm_localizacao_interesse",
+                    "utm_tipo_correspondencia",
+                    "utm_dispositivo",
+                    "utm_rede",
+                    "utm_placement",
+                    "gclid"
+                ];
+
+                utmKeys.forEach((key) => {
+                    if (params.has(key)) {
+                        document.getElementById(key).value = params.get(key);
+                    }
+                });
+            }
+            preencherUTMs();
+
+            // ======================
+            // DISPARO FINAL + WEBHOOK + GTM + WHATSAPP
+            // ======================
+            btnEnviar.addEventListener("click", function () {
+                const nome = nomeInput.value.trim();
+                const telefone = telefoneInput.value.trim();
+
+                console.log("Entrou na função de disparo de webhook");
+
+                // Lista de chaves UTM
+                const utmKeys = [
+                    "utm_source",
+                    "utm_medium",
+                    "utm_type_campaign",
+                    "utm_campaign",
+                    "utm_campaign_id",
+                    "utm_content",
+                    "utm_content_id",
+                    "utm_anuncio_id",
+                    "utm_anuncio",
+                    "utm_term",
+                    "utm_sitelink",
+                    "utm_localizacao_fisica",
+                    "utm_localizacao_interesse",
+                    "utm_tipo_correspondencia",
+                    "utm_dispositivo",
+                    "utm_rede",
+                    "utm_placement",
+                    "gclid"
+                ];
+
+                // Monta objeto de UTMs
+                const utms = {};
+                utmKeys.forEach(function (key) {
+                    var el = document.getElementById(key);
+                    utms[key] = el ? el.value : "";
+                });
+
+                // Payload completo
+                const payload = {
+     nome: nome,
+    telefone: telefone,
+    page_url: page_url,
+    form_id: form_id,
+
+    utm_source: utms.utm_source,
+    utm_medium: utms.utm_medium,
+    utm_type_campaign: utms.utm_type_campaign,
+    utm_campaign: utms.utm_campaign,
+    utm_campaign_id: utms.utm_campaign_id,
+    utm_content: utms.utm_content,
+    utm_content_id: utms.utm_content_id,
+    utm_anuncio_id: utms.utm_anuncio_id,
+    utm_anuncio: utms.utm_anuncio,
+    utm_term: utms.utm_term,
+    utm_sitelink: utms.utm_sitelink,
+    utm_localizacao_fisica: utms.utm_localizacao_fisica,
+    utm_localizacao_interesse: utms.utm_localizacao_interesse,
+    utm_tipo_correspondencia: utms.utm_tipo_correspondencia,
+    utm_dispositivo: utms.utm_dispositivo,
+    utm_rede: utms.utm_rede,
+    utm_placement: utms.utm_placement,
+    gclid: utms.gclid                };
+
+                console.log("Payload enviado:", payload);
+
+                // Garante que o dataLayer exista
+                window.dataLayer = window.dataLayer || [];
+
+                // Disparar evento GTM com todos os campos
+                window.dataLayer.push(
+                    Object.assign(
+                        {
+                            event: "form.submit-wpp"
+                        },
+                        payload
+                    )
+                );
+
+                // Enviar para Webhook
+                fetch("https://hook.us1.make.celonis.com/sdtwghxgpwblfbhvg67jf7jtum7qwdpb", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                })
+                    .then(function (response) {
+                        console.log("Resposta do webhook:", response.status);
+                    })
+                    .catch(function (error) {
+                        console.error("Erro ao enviar para o webhook:", error);
+                    });
+
+                // Mensagem WhatsApp corrigida
+                const mensagem = encodeURIComponent(
+                    `Olá! Meu nome ${nome} é Quero saber mais sobre os serviços e produtos da Santa Ficha!`
+                );
+
+                window.open("https://wa.me/551934600043?text=" + mensagem, "_blank");
+            });
+
+        </script>
+        <script  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
